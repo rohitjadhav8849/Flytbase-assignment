@@ -1,8 +1,24 @@
+import subprocess
+import sys
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
 from dashboard.app import _select_timeline_session
+
+
+def test_dashboard_entrypoint_imports_from_its_directory() -> None:
+    dashboard_dir = Path(__file__).resolve().parents[1] / "dashboard"
+    result = subprocess.run(
+        [sys.executable, "-c", "import runpy; runpy.run_path('app.py')"],
+        cwd=dashboard_dir,
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
 
 
 def test_dashboard_renders_without_gemini_or_backend(monkeypatch) -> None:

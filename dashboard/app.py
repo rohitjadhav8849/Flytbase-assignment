@@ -1,7 +1,13 @@
 """Bright, HTTP-only Streamlit interface for DroneGuard security operations."""
 
+import sys
 from html import escape
+from pathlib import Path
 from typing import Any
+
+_REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPOSITORY_ROOT not in sys.path:
+    sys.path.insert(0, _REPOSITORY_ROOT)
 
 import streamlit as st
 
